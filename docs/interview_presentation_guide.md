@@ -23,3 +23,9 @@ flowchart LR
     TF["Terraform RBAC & Vars\ninfra/terraform/snowflake_rbac.tf & variables.tf"] -. "Provisions DB, Schemas, Warehouses & Grants" .-> RAW
     TF -. "Enforces Least Privilege" .-> BI
     CI["GitHub Actions CI\n.github/workflows/finrisk_pipeline.yml\npython -m pytest -q"] -. "Validates on Push / PR" .-> VAL
+```r
+
+## 3. Walkthrough & Interview Talking Points
+- **Schema & Quarantine Gate:** Rejects missing fields, boolean risk scores, invalid tiers, and out-of-range scores without dropping valid records.
+- **Incremental Extraction:** Uses parameterized watermark filtering, manifest tracking, and downstream deduplication.
+- **Governance & RBAC:** Enforces medallion schemas and least-privilege Snowflake roles via Terraform.
