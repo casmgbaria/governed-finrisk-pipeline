@@ -1,0 +1,31 @@
+version: 2
+
+sources:
+  - name: finrisk_raw
+    description: "Raw financial risk assessment and ledger events ingested into Snowflake RAW schema"
+    database: "{{ env_var('SNOWFLAKE_DB', 'FINRISK_DEV_DB') }}"
+    schema: RAW
+    tables:
+      - name: ledger_risk_events
+        description: "Incremental raw risk assessment and ledger records extracted by ingestion/db_extractor.py"
+        loaded_at_field: updated_at
+        freshness:
+          warn_after: { count: 24, period: hour }
+          error_after: { count: 48, period: hour }
+        columns:
+          - name: assessment_id
+            description: "Unique identifier for each risk assessment event"
+            tests:
+              - not_null
+          - name: customer_id
+            description: "Customer identifier associated with the assessment"
+            tests:
+              - not_null
+          - name: risk_score
+            description: "Numeric risk score between 0 and 100"
+          - name: risk_tier
+            description: "Normalized risk tier (LOW, MEDIUM, HIGH, CRITICAL)"
+          - name: assessed_at
+            description: "Timestamp when the risk assessment occurred"
+          - name: updated_at
+            description: "Incremental watermark timestamp used for extraction"
