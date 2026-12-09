@@ -1,0 +1,37 @@
+﻿version: 2
+
+models:
+  - name: fct_risk_assessments
+    description: "Incremental fact table of validated risk assessments partitioned/clustered by assessment_date."
+    columns:
+      - name: assessment_id
+        description: "Unique identifier for each risk assessment."
+        tests:
+          - unique
+          - not_null
+      - name: entity_id
+        description: "Foreign key referencing customer/entity dimension."
+        tests:
+          - not_null
+      - name: risk_score
+        description: "Numeric risk score assigned during assessment."
+        tests:
+          - not_null
+      - name: status
+        description: "Normalized assessment workflow status."
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['OPEN', 'IN_REVIEW', 'MITIGATED', 'CLOSED']
+
+  - name: vw_risk_summary_bi
+    description: "Governed BI reporting view exposing non-PII risk attributes and masked account references."
+    columns:
+      - name: assessment_id
+        tests:
+          - unique
+          - not_null
+      - name: masked_account_ref
+        description: "Masked account reference safe for BI consumption; raw PII columns are excluded."
+        tests:
+          - not_null
