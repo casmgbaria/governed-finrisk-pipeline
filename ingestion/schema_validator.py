@@ -41,9 +41,11 @@ def validate_record(record: Dict[str, Any]) -> Tuple[bool, List[str]]:
             continue
 
         value = record[field]
-        if expected_type is (int, float) and isinstance(value, bool):
-            errors.append(f"invalid_type:{field}")
-        elif not isinstance(value, expected_type):
+        if field == "risk_score" and isinstance(value, bool):
+            errors.append("invalid_type:risk_score")
+            continue
+
+        if not isinstance(value, expected_type):
             errors.append(f"invalid_type:{field}")
 
     tier = str(record.get("risk_tier", "")).upper().strip()
@@ -56,7 +58,6 @@ def validate_record(record: Dict[str, Any]) -> Tuple[bool, List[str]]:
             errors.append("risk_score_out_of_range")
 
     return len(errors) == 0, errors
-
 
 def validate_batch(records: Iterable[Dict[str, Any]]) -> ValidationResult:
     valid: List[Dict[str, Any]] = []
