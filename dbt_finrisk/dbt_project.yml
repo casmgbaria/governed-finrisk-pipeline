@@ -1,0 +1,38 @@
+name: 'dbt_finrisk'
+version: '1.0.0'
+config-version: 2
+
+profile: 'finrisk_snowflake'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  dbt_finrisk:
+    staging:
+      +materialized: view
+      +schema: staging
+      +tags: ["staging", "silver"]
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+      +tags: ["intermediate", "silver"]
+    marts:
+      +materialized: table
+      +schema: marts
+      +tags: ["marts", "gold"]
+
+snapshots:
+  dbt_finrisk:
+    +target_schema: snapshots
+    +strategy: timestamp
+    +updated_at: assessed_at
+    +invalidate_hard_deletes: true
