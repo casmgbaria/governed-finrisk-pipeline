@@ -1,4 +1,4 @@
-# Governed Financial Risk & Transaction Analytics Pipeline — Presentation Outline
+# Governed Financial Risk & Transaction Analytics Pipeline - Presentation Outline
 
 ## Slide 1: Title & Executive Summary
 - Project: Governed Financial Risk & Transaction Analytics Pipeline (casmgbaria/governed-finrisk-pipeline)
